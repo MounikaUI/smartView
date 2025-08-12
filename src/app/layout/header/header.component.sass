@@ -1,0 +1,66 @@
+.switch-container 
+  display: flex
+  align-items: center
+  gap: 10px
+
+
+.mode-icon 
+  font-size: 18px
+
+
+input[type="checkbox"] 
+  display: none
+
+
+.switch 
+    position: relative;
+    top: 4px
+    left: -2px
+    width: 38px
+    height: 15px
+    background-color: #ccc
+    border-radius: 30px
+    cursor: pointer
+    transition: background-color 0.3s
+
+
+
+.switch::before 
+    content: "";
+    position: absolute
+    top: 2px
+    left: 2px
+    width: 11px
+    height: 11px
+    background-color: white
+    border-radius: 50%
+    transition: transform 0.3s
+
+
+input[type="checkbox"]:checked + .switch 
+  background-color: #4a5568; 
+
+
+input[type="checkbox"]:checked + .switch::before 
+  transform: translateX(26px)
+
+.dropdown-list-content
+  display: block
+
+@media (max-width: 375px) and (max-height: 645px)
+  li.responsive-hide
+    display: none !important
+
+@media (width: 320px) and (height: 645px)
+  li.responsive-hide
+    display: none !important
+
+@media (max-width: 768px) and (max-height: 645px)
+  li.responsive-hide
+    padding-top:10px !important
+
+
+
+
+
+

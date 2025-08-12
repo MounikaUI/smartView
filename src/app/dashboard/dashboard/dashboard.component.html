@@ -1,0 +1,307 @@
+<section class="main-content">
+  <div class="section-body">
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h4>Dashboard</h4>
+          </div>
+          <div class="card-body">
+            <!-- <div class="mb-4 text-center">
+              <h3 class="text-primary">{{ dashboard.region }}</h3>
+              <p>
+                <small class="text-muted"
+                  >Last updated:
+                  {{ dashboard.timestamp | date : "dd-MM-yyyy" }}</small
+                >
+              </p>
+            </div> -->
+
+            <!-- Info Cards -->
+            <div class="row mb-4">
+              <!-- Total Sites -->
+              <div class="col-md-3 mb-3">
+                <div class="card text-center shadow rounded border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-building text-primary fs-3 mb-2"></i>
+                    <h6 class="text-muted">Total Sites</h6>
+                    <h4 class="text-dark fw-bold">
+                      {{ dashboard.overall_summary.total_sites }}
+                    </h4>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Total Panels -->
+              <div class="col-md-3 mb-3">
+                <div class="card text-center shadow rounded border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-grid text-success fs-3 mb-2"></i>
+                    <h6 class="text-muted">Total Panels</h6>
+                    <h4 class="text-dark fw-bold">
+                      {{ dashboard.overall_summary.total_panels }}
+                    </h4>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Total Power -->
+              <div class="col-md-3 mb-3">
+                <div class="card text-center shadow rounded border-0 h-100">
+                  <div class="card-body">
+                    <i
+                      class="bi bi-lightning-charge text-warning fs-3 mb-2"
+                    ></i>
+                    <h6 class="text-muted">Total Power (kW)</h6>
+                    <h4 class="text-dark fw-bold">
+                      {{ dashboard.overall_summary.total_power_generated_kW }}
+                    </h4>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Avg Temperature -->
+              <div class="col-md-3 mb-3">
+                <div class="card text-center shadow rounded border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-thermometer-sun text-danger fs-3 mb-2"></i>
+                    <h6 class="text-muted">Avg Temp (°C)</h6>
+                    <h4 class="text-dark fw-bold">
+                      {{ dashboard.overall_summary.average_temperature_C }}
+                    </h4>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Month's Performance Ratio -->
+              <div class="col-md-3 mb-3">
+                <div class="card text-center shadow rounded border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-speedometer2 text-info fs-3 mb-2"></i>
+                    <h6 class="text-muted">Performance Ratio</h6>
+                    <h4 class="text-dark fw-bold">
+                      {{ dashboard.pv_generation.performance_ratio_month_pct }}%
+                    </h4>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Battery Status -->
+              <div class="col-md-3 mb-3">
+                <div class="card text-center shadow rounded border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-battery-half text-success fs-3 mb-2"></i>
+                    <h6 class="text-muted">Battery Status</h6>
+                    <h4 class="text-dark">58%</h4>
+                    <div class="progress">
+                      <div
+                        class="progress-bar bg-success"
+                        role="progressbar"
+                        style="width: 58%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Total Inverters -->
+              <div class="col-md-3 mb-3">
+                <div class="card text-center shadow rounded border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-cpu text-primary fs-3 mb-2"></i>
+                    <h6 class="text-muted">Total Inverters/Batteries</h6>
+                    <h4 class="text-dark fw-bold">
+                      {{ dashboard.overall_summary.total_inverters }}
+                    </h4>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Weather Today -->
+              <div class="col-md-3 mb-3">
+                <div class="card text-center shadow rounded border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-cloud-drizzle text-primary fs-3 mb-2"></i>
+                    <h6 class="text-muted">Weather Today</h6>
+                    <h4 class="text-dark">{{ weather.temperature }}°C</h4>
+                    <p class="text-muted mb-0">{{ weather.condition }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-0 p-3">
+                  <h5 class="mb-3 text-primary">PV Generation Summary</h5>
+                  <canvas
+                    baseChart
+                    [data]="barChartData"
+                    [options]="chartOptions"
+                    [type]="'bar'"
+                  ></canvas>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-0 p-3">
+                  <h5 class="mb-3 text-success">Current Power Generation</h5>
+                  <canvas
+                    baseChart
+                    [data]="lineChartData"
+                    [options]="chartOptions"
+                    [type]="'line'"
+
+                  ></canvas>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-0 p-3">
+                  <h5 class="mb-3 text-info">Weather-Based Power Prediction</h5>
+                  <canvas
+                    baseChart
+                    [data]="weatherForecastPieData"
+                    [options]="weatherForecastPieOptions"
+                    [type]="'pie'"
+                    class="small-chart"
+                  >
+                  </canvas>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-0 p-3">
+                  <h5 class="mb-3 text-secondary">Weather Forecasting</h5>
+                  <canvas
+                    baseChart
+                    [data]="weatherChartData"
+                    [options]="chartOptions"
+                    [type]="'line'"
+                  ></canvas>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-0 p-3">
+                  <h5 class="mb-3 text-warning">Power Distribution</h5>
+                  <canvas
+                    baseChart
+                    [data]="doughnutChartData"
+                    [options]="doughnutChartOptions"
+                    [type]="'doughnut'"
+                    class="small-chart"
+                  ></canvas>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-0 p-3">
+                  <h5 class="mb-3 text-danger">Site-wise Power Generation</h5>
+                  <canvas
+                    baseChart
+                    [data]="pieChartData"
+                    [options]="weatherForecastPieOptions"
+                    [type]="'pie'"
+                    class="small-chart"
+                  ></canvas>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <div class="card mt-4 shadow border-0 p-3">
+                  <h5 class="mb-4 text-primary">Yield History Table</h5>
+
+                  <ngx-datatable
+                    class="bootstrap striped hover"
+                    [rows]="yieldHistoryTableRows"
+                    [headerHeight]="45"
+                    [rowHeight]="'auto'"
+                    [columnMode]="'force'"
+                    [footerHeight]="45"
+                    [limit]="5"
+                    [scrollbarH]="true"
+                    [reorderable]="true"
+                    [columns]="[
+                      { name: 'Date', prop: 'date', width: 80 },
+                      {
+                        name: 'PV Generation (kWh)',
+                        prop: 'pv_generation_kWh',
+                        width: 80
+                      },
+                      {
+                        name: 'Irradiance (kWh/m²)',
+                        prop: 'irradiance_kWh_m2',
+                        width: 150
+                      }
+                    ]"
+                  >
+                  </ngx-datatable>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-0 p-3 w-100">
+                  <h5 class="mb-3 text-secondary">
+                    Yield History (PV Generation vs Irradiance)
+                  </h5>
+                  <div style="overflow-x: auto">
+                    <canvas
+                      baseChart
+                      [data]="yieldHistoryChartData"
+                      [options]="chartOptions"
+                      [type]="'line'"
+                    >
+                    </canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Site Summary Table -->
+            <ngx-datatable
+              class="bootstrap striped hover"
+              [rows]="pagedSiteTableRows"
+              [headerHeight]="45"
+              [rowHeight]="'auto'"
+              [columnMode]="'force'"
+              [footerHeight]="45"
+              [limit]="5"
+              [scrollbarH]="true"
+              [reorderable]="true"
+              [externalPaging]="true"
+              [count]="siteTableRows.length"
+              [offset]="page.offset"
+              (page)="onPage($event)"
+              [columns]="[
+                { name: 'Site Name', prop: 'site_name', width: 250 },
+                {
+                  name: 'Generated (kW)',
+                  prop: 'summary.power_generated_kW',
+                  width: 160
+                },
+                {
+                  name: 'Consumed (kW)',
+                  prop: 'summary.power_consumed_kW',
+                  width: 160
+                },
+                {
+                  name: 'To Grid (kW)',
+                  prop: 'summary.power_sent_to_grid_kW',
+                  width: 150
+                },
+                {
+                  name: 'Stored (kWh)',
+                  prop: 'summary.power_stored_kWh',
+                  width: 150
+                }
+              ]"
+            >
+            </ngx-datatable>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

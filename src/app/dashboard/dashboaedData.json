@@ -1,0 +1,366 @@
+{
+  "dashboard": {
+    "region": "Telangana",
+    "timestamp": "2025-06-23T13:50:00Z",
+    "overall_summary": {
+      "total_sites": 2,
+      "total_panels": 16,
+      "total_batteries": 4,
+      "total_inverters": 4,
+      "total_power_generated_kW": 37.52,
+      "total_power_consumed_kW": 28.30,
+      "total_power_sent_to_grid_kW": 8.72,
+      "total_power_stored_kWh": 12.0,
+      "average_temperature_C": 38.0,
+      "average_irradiance_Wm2": 910
+    },
+    "pv_generation": {
+      "today_kWh": 3558,
+      "this_month_kWh": 88950,
+      "this_year_MWh": 845,
+      "to_date_MWh": 2873,
+      "performance_ratio_month_pct": 85
+    },
+    "current_generation": {
+      "total_generation_kW": 748,
+      "export_kW": 700,
+      "consumption_kW": 48,
+      "installed_capacity_utilization_pct": 80
+    },
+    "financial_performance": {
+      "solar_earning": 430982
+    },
+    "environmental_contribution": {
+      "co2_avoided_tonnes": 1723,
+      "trees_saved": 147758
+    },
+    "weather": {
+      "irradiance_Wm2": 556,
+      "ambient_temperature_C": 27.6,
+      "module_temperature_C": 47
+    },
+    "status_signals": {
+      "alarms": "OK",
+      "warnings": "OK",
+      "faults": "OK",
+      "devices": "OK",
+      "communication": "OK",
+      "control_insight": "OK"
+    },
+    "yield_history": {
+      "graph": {
+        "x_axis": "Time",
+        "y_axis": "kWh",
+        "lines": [
+          {
+            "name": "PV Generation",
+            "color": "blue"
+          },
+          {
+            "name": "Irradiance",
+            "color": "orange"
+          }
+        ]
+      }
+    },
+    "sites": [
+      {
+        "site_id": "SITE-001",
+        "site_name": "BHEL Main Arena, Hyderabad",
+        "location": {
+          "latitude": 17.4875,
+          "longitude": 78.3954
+        },
+        "summary": {
+          "total_panels": 8,
+          "power_generated_kW": 2.77,
+          "power_consumed_kW": 2.10,
+          "power_sent_to_grid_kW": 0.67,
+          "power_stored_kWh": 5.0,
+          "temperature_C": 39.2,
+          "irradiance_Wm2": 920,
+          "inverters_count": 2,
+          "alarms_count": 0,
+          "status": "normal"
+        },
+        "inverters": [
+          {
+            "inverter_id": "INV-001",
+            "model": "SMA Sunny Tripower 60",
+            "capacity_kW": 60,
+            "efficiency_pct": 98.7,
+            "status": "operational",
+            "input_power_kW": 1.30,
+            "output_power_to_grid_kW": 0.30,
+            "output_power_to_load_kW": 1.00,
+            "connected_lines": [
+              "Line-1",
+              "Line-2"
+            ],
+            "faults": []
+          },
+          {
+            "inverter_id": "INV-002",
+            "model": "Huawei SUN2000-60KTL",
+            "capacity_kW": 60,
+            "efficiency_pct": 98.5,
+            "status": "operational",
+            "input_power_kW": 1.47,
+            "output_power_to_grid_kW": 0.37,
+            "output_power_to_load_kW": 1.10,
+            "connected_lines": [
+              "Line-3",
+              "Line-4"
+            ],
+            "faults": []
+          }
+        ],
+        "panels": [
+          {
+            "panel_id": "PANEL-001",
+            "array_line": "Line-1",
+            "current_generation_kW": 0.32,
+            "connected_inverter": "INV-001",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-002",
+            "array_line": "Line-1",
+            "current_generation_kW": 0.31,
+            "connected_inverter": "INV-001",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-003",
+            "array_line": "Line-2",
+            "current_generation_kW": 0.34,
+            "connected_inverter": "INV-001",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-004",
+            "array_line": "Line-2",
+            "current_generation_kW": 0.33,
+            "connected_inverter": "INV-001",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-005",
+            "array_line": "Line-3",
+            "current_generation_kW": 0.35,
+            "connected_inverter": "INV-002",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-006",
+            "array_line": "Line-3",
+            "current_generation_kW": 0.34,
+            "connected_inverter": "INV-002",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-007",
+            "array_line": "Line-4",
+            "current_generation_kW": 0.36,
+            "connected_inverter": "INV-002",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-008",
+            "array_line": "Line-4",
+            "current_generation_kW": 0.35,
+            "connected_inverter": "INV-002",
+            "status": "operational"
+          }
+        ]
+      },
+      {
+        "site_id": "SITE-002",
+        "site_name": "Shadnagar Solar Park",
+        "location": {
+          "latitude": 17.0702,
+          "longitude": 78.2054
+        },
+        "summary": {
+          "total_panels": 8,
+          "power_generated_kW": 3.15,
+          "power_consumed_kW": 2.50,
+          "power_sent_to_grid_kW": 0.65,
+          "power_stored_kWh": 7.0,
+          "temperature_C": 37.8,
+          "irradiance_Wm2": 880,
+          "inverters_count": 2,
+          "alarms_count": 0,
+          "status": "normal"
+        },
+        "inverters": [
+          {
+            "inverter_id": "INV-A",
+            "model": "ABB PVS-100-TL",
+            "capacity_kW": 100,
+            "efficiency_pct": 98.3,
+            "status": "operational",
+            "input_power_kW": 1.55,
+            "output_power_to_grid_kW": 0.30,
+            "output_power_to_load_kW": 1.25,
+            "connected_lines": [
+              "Line-A",
+              "Line-C"
+            ],
+            "faults": []
+          },
+          {
+            "inverter_id": "INV-B",
+            "model": "ABB PVS-100-TL",
+            "capacity_kW": 100,
+            "efficiency_pct": 98.3,
+            "status": "operational",
+            "input_power_kW": 1.60,
+            "output_power_to_grid_kW": 0.35,
+            "output_power_to_load_kW": 1.25,
+            "connected_lines": [
+              "Line-B",
+              "Line-D"
+            ],
+            "faults": []
+          }
+        ],
+        "panels": [
+          {
+            "panel_id": "PANEL-101",
+            "array_line": "Line-A",
+            "current_generation_kW": 0.38,
+            "connected_inverter": "INV-A",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-102",
+            "array_line": "Line-A",
+            "current_generation_kW": 0.37,
+            "connected_inverter": "INV-A",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-103",
+            "array_line": "Line-B",
+            "current_generation_kW": 0.39,
+            "connected_inverter": "INV-B",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-104",
+            "array_line": "Line-B",
+            "current_generation_kW": 0.38,
+            "connected_inverter": "INV-B",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-105",
+            "array_line": "Line-C",
+            "current_generation_kW": 0.40,
+            "connected_inverter": "INV-A",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-106",
+            "array_line": "Line-C",
+            "current_generation_kW": 0.39,
+            "connected_inverter": "INV-A",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-107",
+            "array_line": "Line-D",
+            "current_generation_kW": 0.40,
+            "connected_inverter": "INV-B",
+            "status": "operational"
+          },
+          {
+            "panel_id": "PANEL-108",
+            "array_line": "Line-D",
+            "current_generation_kW": 0.39,
+            "connected_inverter": "INV-B",
+            "status": "operational"
+          }
+        ]
+      }
+    ],
+    "yield_history_Data": [
+      {
+        "date": "2025-06-01",
+        "pv_generation_kWh": 1200,
+        "irradiance_kWh/m2": 4.2
+      },
+      {
+        "date": "2025-06-02",
+        "pv_generation_kWh": 1300,
+        "irradiance_kWh/m2": 4.5
+      },
+      {
+        "date": "2025-06-03",
+        "pv_generation_kWh": 1100,
+        "irradiance_kWh/m2": 4.0
+      },
+      {
+        "date": "2025-06-04",
+        "pv_generation_kWh": 1250,
+        "irradiance_kWh/m2": 4.3
+      },
+      {
+        "date": "2025-06-05",
+        "pv_generation_kWh": 1400,
+        "irradiance_kWh/m2": 4.7
+      },
+      {
+        "date": "2025-06-06",
+        "pv_generation_kWh": 1000,
+        "irradiance_kWh/m2": 3.8
+      },
+      {
+        "date": "2025-06-07",
+        "pv_generation_kWh": 1350,
+        "irradiance_kWh/m2": 4.6
+      },
+      {
+        "date": "2025-06-08",
+        "pv_generation_kWh": 1150,
+        "irradiance_kWh/m2": 4.1
+      },
+      {
+        "date": "2025-06-09",
+        "pv_generation_kWh": 1280,
+        "irradiance_kWh/m2": 4.4
+      },
+      {
+        "date": "2025-06-10",
+        "pv_generation_kWh": 1380,
+        "irradiance_kWh/m2": 4.6
+      },
+      {
+        "date": "2025-06-11",
+        "pv_generation_kWh": 1190,
+        "irradiance_kWh/m2": 4.2
+      },
+      {
+        "date": "2025-06-12",
+        "pv_generation_kWh": 1440,
+        "irradiance_kWh/m2": 4.9
+      },
+      {
+        "date": "2025-06-13",
+        "pv_generation_kWh": 1070,
+        "irradiance_kWh/m2": 3.9
+      },
+      {
+        "date": "2025-06-14",
+        "pv_generation_kWh": 1320,
+        "irradiance_kWh/m2": 4.5
+      },
+      {
+        "date": "2025-06-15",
+        "pv_generation_kWh": 1260,
+        "irradiance_kWh/m2": 4.3
+      }
+    ]
+  }
+}

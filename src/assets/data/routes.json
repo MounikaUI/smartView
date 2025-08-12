@@ -1,0 +1,64 @@
+{
+  "routes": [
+    {
+      "path": "/dashboard",
+      "title": "Dashboard",
+      "iconType": "feather",
+      "icon": "grid",
+      "class": "",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "badge bg-blue sidebar-badge float-end",
+      "submenu": [],
+      "hidden": false
+    },
+    {
+      "path": "/sites",
+      "title": "Sites",
+      "iconType": "feather",
+      "icon": "map",
+      "class": "",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "badge bg-blue sidebar-badge float-end",
+      "submenu": [],
+      "hidden": false
+    },
+    {
+      "path": "/alerts",
+      "title": "Alerts",
+      "iconType": "feather",
+      "icon": "alert-triangle",
+      "class": "",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "badge bg-blue sidebar-badge float-end",
+      "submenu": [],
+      "hidden": false
+    },
+    {
+      "path": "/reports",
+      "title": "Reports",
+      "iconType": "feather",
+      "icon": "file-text",
+      "class": "",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "badge bg-blue sidebar-badge float-end",
+      "submenu": [],
+      "hidden": false
+    },
+    {
+      "path": "/account",
+      "title": "Account",
+      "iconType": "feather",
+      "icon": "users",
+      "class": "",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "badge bg-blue sidebar-badge float-end",
+      "submenu": [],
+      "hidden": false
+    }
+  ]
+}
